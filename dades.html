@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dades i proves · RB19</title>
+  <meta name="description" content="Gràfics i resultats de les proves fetes al simulador aerodinàmic del RB19." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Titillium+Web:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=20260635" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Salta al contingut</a>
+
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Inici">
+      <span class="mark"><b>RB</b></span>
+      <span class="brand-name">RB19<small>Laboratori Aero</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="index.html">Inici</a>
+      <a href="simulador.html">Simulador</a>
+      <a href="model-3d.html">Model 3D</a>
+      <a href="dades.html">Dades i proves</a>
+      <a href="info.html">Informació</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <main id="main">
+    <div class="wrap page-head">
+      <span class="eyebrow">03 · Dades</span>
+      <h1>Dades i proves</h1>
+      <p>Gràfics generats amb el mateix model físic del simulador. Comparen com canvien la resistència, la càrrega i la velocitat punta segons la configuració.</p>
+    </div>
+
+    <div class="wrap" style="padding-bottom:3rem">
+      <div class="chart-controls" id="chartControls"></div>
+
+      <div class="card bigchart-wrap reveal">
+        <h3 id="chartTitle" style="font-size:1.2rem;margin-bottom:.4rem">Resistència (drag) segons la velocitat</h3>
+        <p class="muted" id="chartDesc" style="margin-bottom:1rem;font-size:.92rem">Com que el drag depèn de v², creix de manera quadràtica amb la velocitat.</p>
+        <canvas id="bigChart" width="1000" height="460"></canvas>
+        <div class="legend-row" id="legend"></div>
+      </div>
+
+      <div class="section-head reveal" style="margin-top:3rem">
+        <span class="eyebrow">Referència real</span>
+        <h2 style="font-size:clamp(1.6rem,4vw,2.4rem)">La prova real del RB19</h2>
+        <p>Aquesta és la configuració aproximada del Red Bull RB19 real a Monza (2023). Fes-la servir com a punt de comparació per a les teves proves.</p>
+      </div>
+      <div id="realRefCard" class="reveal"></div>
+
+      <div class="section-head reveal" style="margin-top:2.6rem">
+        <span class="eyebrow">Les teves proves</span>
+        <h2 style="font-size:clamp(1.6rem,4vw,2.4rem)">Proves fetes al simulador</h2>
+        <p>Aquí es desen les proves que fas al <a class="accent" href="simulador.html">simulador</a> (botó «Desa prova»). Compara-les entre elles i amb la real.</p>
+      </div>
+      <div class="preset-grid" id="testGrid"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div>
+        <p><b style="color:var(--text)">RB19 · Laboratori Aerodinàmic</b></p>
+        <p class="disc">Dades generades pel model físic educatiu del simulador.</p>
+      </div>
+      <nav class="footer-links" aria-label="Peu">
+        <a href="index.html">Inici</a>
+        <a href="simulador.html">Simulador</a>
+        <a href="model-3d.html">Model 3D</a>
+        <a href="info.html">Informació</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script defer src="lib/manifest.js?v=20260635"></script>
+  <script defer src="main.js?v=20260635"></script>
+  <script defer src="charts.js?v=20260636"></script>
+</body>
+</html>

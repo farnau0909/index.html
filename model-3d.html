@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model 3D 360° · RB19</title>
+  <meta name="description" content="Model 3D interactiu del Red Bull RB19. Gira'l 360 graus i descobreix la seva aerodinàmica." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Titillium+Web:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=20260629" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Salta al contingut</a>
+
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Inici">
+      <span class="mark"><b>RB</b></span>
+      <span class="brand-name">RB19<small>Laboratori Aero</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="index.html">Inici</a>
+      <a href="simulador.html">Simulador</a>
+      <a href="model-3d.html">Model 3D</a>
+      <a href="dades.html">Dades i proves</a>
+      <a href="info.html">Informació</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <main id="main">
+    <div class="wrap page-head">
+      <span class="eyebrow">02 · Model</span>
+      <h1>Model 3D · 360°</h1>
+      <p>Arrossega per girar el monoplaça i la roda del ratolí per apropar-te. Aquesta és una representació esquemàtica per il·lustrar les superfícies aerodinàmiques clau del RB19.</p>
+    </div>
+
+    <div class="wrap" style="padding-bottom:3rem">
+      <div class="sim">
+        <section class="sim-stage" style="order:1">
+          <div class="viewer-wrap">
+            <canvas id="viewerCanvas"></canvas>
+            <div class="viewer-loading" id="viewerLoading">Carregant model 3D…</div>
+            <div class="viewer-toolbar">
+              <button id="vAuto" class="is-on" title="Rotació automàtica" aria-label="Rotació automàtica">⟳</button>
+              <button id="vZoomIn" title="Apropar" aria-label="Apropar">+</button>
+              <button id="vZoomOut" title="Allunyar" aria-label="Allunyar">−</button>
+              <button id="vReset" title="Vista inicial" aria-label="Vista inicial">⌂</button>
+            </div>
+            <div class="viewer-hint" id="viewerHint">Arrossega per girar · roda per fer zoom</div>
+          </div>
+          <div class="sim-toolbar" style="margin-top:.2rem">
+            <button class="btn btn-ghost" id="loadRealBtn">Carregant model…</button>
+            <span class="muted" style="font-size:.8rem">Es mostra el model real (HD, 54 MB). Si va lent, canvia a la versió lleugera.</span>
+          </div>
+          <div class="card" id="fallbackNote" style="display:none">
+            <p class="muted">El teu navegador no admet WebGL, així que no es pot mostrar el model 3D. Pots veure el cotxe a la secció d'<a class="accent" href="info.html">informació</a> i provar el <a class="accent" href="simulador.html">simulador</a>.</p>
+          </div>
+        </section>
+
+        <aside class="sim-controls" style="order:2">
+          <div class="ctrl-group panel">
+            <h4>Parts aerodinàmiques</h4>
+            <div class="spec-grid" style="grid-template-columns:1fr">
+              <div class="spec-row"><span class="k">Aleró davanter</span><span class="v">Genera càrrega i dirigeix l'aire</span></div>
+              <div class="spec-row"><span class="k">Pontons (sidepods)</span><span class="v">Refrigeració i flux net</span></div>
+              <div class="spec-row"><span class="k">Fons pla / Venturi</span><span class="v">Efecte terra — gran part del downforce</span></div>
+              <div class="spec-row"><span class="k">Aleró posterior</span><span class="v">Càrrega + DRS</span></div>
+              <div class="spec-row"><span class="k">Halo</span><span class="v">Protecció del pilot</span></div>
+            </div>
+          </div>
+          <div class="ctrl-group panel">
+            <h4>Dimensions aprox.</h4>
+            <div class="spec-grid" style="grid-template-columns:1fr">
+              <div class="spec-row"><span class="k">Llargada</span><span class="v">≈ 5,5 m</span></div>
+              <div class="spec-row"><span class="k">Amplada</span><span class="v">2,0 m</span></div>
+              <div class="spec-row"><span class="k">Distància entre eixos</span><span class="v">≈ 3,6 m</span></div>
+              <div class="spec-row"><span class="k">Massa</span><span class="v">798 kg</span></div>
+            </div>
+          </div>
+          <a class="btn btn-ghost" href="simulador.html" style="justify-content:center">Provar al simulador →</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div>
+        <p><b style="color:var(--text)">RB19 · Laboratori Aerodinàmic</b></p>
+        <p class="disc">Model 3D esquemàtic generat amb Three.js, amb finalitat educativa.</p>
+      </div>
+      <nav class="footer-links" aria-label="Peu">
+        <a href="index.html">Inici</a>
+        <a href="simulador.html">Simulador</a>
+        <a href="dades.html">Dades</a>
+        <a href="info.html">Informació</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script defer src="lib/three.min.js"></script>
+  <script defer src="lib/GLTFLoader.js?v=20260631"></script>
+  <script defer src="lib/manifest.js?v=20260631"></script>
+  <script defer src="main.js?v=20260631"></script>
+  <script defer src="viewer3d.js?v=20260631"></script>
+</body>
+</html>

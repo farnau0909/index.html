@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador aerodinàmic · RB19</title>
+  <meta name="description" content="Simulador interactiu de la resistència aerodinàmica del Red Bull RB19 sobre la recta de Monza." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Titillium+Web:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=20260635" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Salta al contingut</a>
+
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Inici">
+      <span class="mark"><b>RB</b></span>
+      <span class="brand-name">RB19<small>Laboratori Aero</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="index.html">Inici</a>
+      <a href="simulador.html">Simulador</a>
+      <a href="model-3d.html">Model 3D</a>
+      <a href="dades.html">Dades i proves</a>
+      <a href="info.html">Informació</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <main id="main">
+    <div class="wrap page-head">
+      <span class="eyebrow">01 · Simulació</span>
+      <h1>Simulador aerodinàmic</h1>
+      <p>Modifica els paràmetres i observa com el <b>drag</b> i la <b>càrrega aerodinàmica</b> canvien el comportament del RB19 a la recta i a la primera xicana de Monza. Si la càrrega és insuficient, el cotxe se'n va de pista.</p>
+    </div>
+
+    <div class="wrap" style="padding-bottom:3rem">
+      <div class="sim">
+        <!-- ===== CONTROLS ===== -->
+        <aside class="sim-controls">
+          <div class="ctrl-group panel">
+            <h4>Circuit</h4>
+            <div class="circuits" id="circuits"></div>
+          </div>
+
+          <div class="ctrl-group panel">
+            <h4>Configuració d'aleró</h4>
+            <div class="seg" id="wingSeg" role="group" aria-label="Nivell d'aleró"></div>
+            <div class="slider" style="margin-top:1rem">
+              <div class="slider-top"><label>DRS</label></div>
+              <div class="seg drs" id="drsSeg" role="group" aria-label="DRS">
+                <button data-drs="0" class="is-on">Tancat</button>
+                <button data-drs="1">Obert (−15% Cd)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ctrl-group panel">
+            <h4>Paràmetres aerodinàmics</h4>
+            <div class="slider" data-slider="cd">
+              <div class="slider-top"><label>Coef. resistència (Cd)</label><span class="val"></span></div>
+              <input type="range" />
+              <div class="hint">Com de "frenat" està el cotxe per l'aire.</div>
+            </div>
+            <div class="slider" data-slider="cl">
+              <div class="slider-top"><label>Càrrega aero. (Cl)</label><span class="val"></span></div>
+              <input type="range" />
+              <div class="hint">Downforce: enganxa el cotxe a terra.</div>
+            </div>
+            <div class="slider" data-slider="area">
+              <div class="slider-top"><label>Àrea frontal</label><span class="val"></span></div>
+              <input type="range" />
+            </div>
+            <div class="slider" data-slider="groundEffect">
+              <div class="slider-top"><label>Efecte terra</label><span class="val"></span></div>
+              <input type="range" />
+              <div class="hint">Túnels Venturi als baixos — el punt fort del RB19.</div>
+            </div>
+          </div>
+
+          <div class="ctrl-group panel">
+            <h4>Cotxe i entorn</h4>
+            <div class="slider" data-slider="mass">
+              <div class="slider-top"><label>Massa</label><span class="val"></span></div>
+              <input type="range" />
+            </div>
+            <div class="slider" data-slider="altitude">
+              <div class="slider-top"><label>Altitud del circuit</label><span class="val"></span></div>
+              <input type="range" />
+              <div class="hint">Més altitud → aire menys dens.</div>
+            </div>
+            <div class="slider" data-slider="v0">
+              <div class="slider-top"><label>Velocitat inicial</label><span class="val"></span></div>
+              <input type="range" />
+            </div>
+          </div>
+
+          <div class="sim-toolbar">
+            <button class="btn btn-primary" id="playBtn">⏸ Pausa</button>
+            <button class="btn btn-ghost" id="resetBtn">↺ Reinicia</button>
+          </div>
+          <div class="save-test">
+            <input class="test-name-input" id="testName" type="text" placeholder="Nom de la prova…" maxlength="28" />
+            <button class="btn btn-ghost" id="saveTestBtn">💾 Desa prova</button>
+            <p class="save-hint">Es guardarà a <a class="accent" href="dades.html">Dades i proves</a> per comparar-la.</p>
+          </div>
+        </aside>
+
+        <!-- ===== STAGE ===== -->
+        <section class="sim-stage">
+          <div class="sim-canvas-wrap">
+            <canvas id="trackCanvas" width="1280" height="720" aria-label="Simulació del RB19 a Monza"></canvas>
+            <div class="hud">
+              <div class="hud-speed">
+                <div class="big"><span id="hudSpeed">0</span><small>km/h</small></div>
+                <div class="lab">Velocitat instantània</div>
+              </div>
+              <div class="hud-legend">
+                <span><i style="background:var(--red-soft)"></i> Drag (resistència)</span>
+                <span><i style="background:var(--blue)"></i> Downforce (càrrega)</span>
+              </div>
+              <div class="hud-phase">Fase: <b id="hudPhase">RECTA</b></div>
+            </div>
+          </div>
+
+          <div class="readouts">
+            <div class="readout drag panel"><div class="lab">Drag</div><div class="num"><span id="roDrag">0</span> <small>N</small></div></div>
+            <div class="readout down panel"><div class="lab">Downforce</div><div class="num"><span id="roDown">0</span> <small>N</small></div></div>
+            <div class="readout speed panel"><div class="lab">Vel. punta</div><div class="num"><span id="roTop">0</span> <small>km/h</small></div></div>
+            <div class="readout dens panel"><div class="lab">Densitat aire</div><div class="num"><span id="roDens">0</span> <small>kg/m³</small></div></div>
+            <div class="readout time panel"><div class="lab">Temps del tram</div><div class="num"><span id="roTime">0</span> <small>s</small></div></div>
+          </div>
+
+          <div class="alerts" id="alerts"></div>
+
+          <div class="compare panel">
+            <h4>Comparativa DRS · tram de Monza</h4>
+            <div class="compare-grid">
+              <div class="compare-col">
+                <span class="tag">DRS tancat</span>
+                <div class="cstat"><span>Vel. punta</span><b id="cmpTopOff">–</b></div>
+                <div class="cstat"><span>Temps del tram</span><b id="cmpTimeOff">–</b></div>
+                <div class="cstat"><span>Drag a 300 km/h</span><b id="cmpDragOff">–</b></div>
+              </div>
+              <div class="compare-col on">
+                <span class="tag" style="color:var(--yellow)">DRS obert</span>
+                <div class="cstat"><span>Vel. punta</span><b id="cmpTopOn">–</b></div>
+                <div class="cstat"><span>Temps del tram</span><b id="cmpTimeOn">–</b></div>
+                <div class="cstat"><span>Drag a 300 km/h</span><b id="cmpDragOn">–</b></div>
+              </div>
+            </div>
+            <div class="compare-delta">Diferència amb DRS: <b id="cmpDelta">–</b></div>
+          </div>
+
+          <div class="card formula">
+            <span>F<sub>drag</sub> = ½ · <span class="var">ρ</span> · <span class="var">v²</span> · <span class="var">A</span> · <span class="var">Cd</span></span>
+          </div>
+
+          <div class="charts">
+            <div class="chart-card panel"><h5>Velocitat <span class="cur" id="cSpeed" style="color:var(--cyan)">0</span></h5><canvas id="chSpeed" width="400" height="220"></canvas></div>
+            <div class="chart-card panel"><h5>Drag <span class="cur" id="cDrag" style="color:var(--red-soft)">0</span></h5><canvas id="chDrag" width="400" height="220"></canvas></div>
+            <div class="chart-card panel"><h5>Downforce <span class="cur" id="cDown" style="color:var(--blue)">0</span></h5><canvas id="chDown" width="400" height="220"></canvas></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div>
+        <p><b style="color:var(--text)">RB19 · Laboratori Aerodinàmic</b></p>
+        <p class="disc">Model físic simplificat amb finalitat educativa. Els valors són aproximacions realistes, no dades oficials de l'equip.</p>
+      </div>
+      <nav class="footer-links" aria-label="Peu">
+        <a href="index.html">Inici</a>
+        <a href="model-3d.html">Model 3D</a>
+        <a href="dades.html">Dades</a>
+        <a href="info.html">Informació</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script defer src="lib/gsap.min.js"></script>
+  <script defer src="lib/ScrollTrigger.min.js"></script>
+  <script defer src="lib/manifest.js?v=20260634"></script>
+  <script defer src="main.js?v=20260634"></script>
+  <script defer src="sim.js?v=20260637"></script>
+</body>
+</html>

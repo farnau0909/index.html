@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RB19 · Laboratori Aerodinàmic — TDR Fórmula 1</title>
+  <meta name="description" content="Simulador aerodinàmic interactiu del Red Bull RB19 (2023). Treball de Recerca sobre resistència aerodinàmica en la Fórmula 1." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Titillium+Web:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=20260629" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Salta al contingut</a>
+
+  <!-- Splash -->
+  <div class="splash" data-splash>
+    <div class="splash-inner">
+      <div class="splash-tag">RB<b>19</b></div>
+      <div class="splash-bar"><i></i></div>
+      <div class="splash-sub">Laboratori Aerodinàmic</div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="Inici">
+      <span class="mark"><b>RB</b></span>
+      <span class="brand-name">RB19<small>Laboratori Aero</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="index.html">Inici</a>
+      <a href="simulador.html">Simulador</a>
+      <a href="model-3d.html">Model 3D</a>
+      <a href="dades.html">Dades i proves</a>
+      <a href="info.html">Informació</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-grid-lines"></div>
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Treball de Recerca · Batxillerat</span>
+          <h1 class="hero-title">
+            <span class="ln"><span>Resistència</span></span>
+            <span class="ln"><span>aerodinàmica</span></span>
+            <span class="ln"><span>del <b>RB19</b></span></span>
+          </h1>
+          <p class="hero-lead">Un simulador interactiu per entendre com el drag i la càrrega aerodinàmica determinen la velocitat d'un Fórmula 1. Modela el Red Bull RB19 de 2023 sobre la recta de Monza.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="simulador.html">Obrir el simulador <span class="arrow">→</span></a>
+            <a class="btn btn-ghost" href="info.html">Sobre el RB19</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><div class="n"><span data-count="350" data-suffix="">0</span></div><div class="l">km/h velocitat punta</div></div>
+            <div class="hero-stat"><div class="n"><span data-count="21" data-suffix="">0</span></div><div class="l">victòries el 2023</div></div>
+            <div class="hero-stat"><div class="n"><span data-count="798" data-suffix="">0</span></div><div class="l">kg de massa mínima</div></div>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <span class="ring"></span>
+          <span class="ring r2"></span>
+          <!-- Foto real del RB19 -->
+          <img class="car-photo" src="assets/img/rb19-side.png?v=20260634" alt="Red Bull RB19 de 2023" fetchpriority="high" />
+          <span class="badge b1">DRAG <b>F = ½·ρ·v²·A·Cd</b></span>
+          <span class="badge b2">DOWNFORCE <b>↓ efecte terra</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="section" id="seccions">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">El projecte</span>
+          <h2>Quatre maneres d'explorar el cotxe</h2>
+          <p>Tot el treball està organitzat en quatre seccions. Comença pel simulador per veure la física en acció.</p>
+        </div>
+        <div class="menu-grid">
+          <a class="menu-card reveal" href="simulador.html">
+            <span class="num">01 / SIMULACIÓ</span>
+            <span class="ico">🏎️</span>
+            <h3>Simulador aerodinàmic</h3>
+            <p>El RB19 recorrent Monza amb vectors de força, velocitat en temps real i sliders per a tots els paràmetres.</p>
+            <span class="go">Entrar <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="menu-card reveal d1" href="model-3d.html">
+            <span class="num">02 / MODEL</span>
+            <span class="ico">🧊</span>
+            <h3>Model 3D 360°</h3>
+            <p>Gira el monoplaça lliurement i descobreix les peces clau de la seva aerodinàmica.</p>
+            <span class="go">Explorar <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="menu-card reveal d2" href="dades.html">
+            <span class="num">03 / DADES</span>
+            <span class="ico">📊</span>
+            <h3>Dades i proves</h3>
+            <p>Gràfics comparatius dels resultats obtinguts al simulador en diferents configuracions.</p>
+            <span class="go">Veure gràfics <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="menu-card reveal d3" href="info.html">
+            <span class="num">04 / FITXA</span>
+            <span class="ico">📋</span>
+            <h3>Informació del RB19</h3>
+            <p>Especificacions tècniques i palmarès verídic del cotxe més dominant de 2023.</p>
+            <span class="go">Llegir <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Concept strip -->
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="card reveal">
+          <div class="formula">
+            La resistència aerodinàmica: <b>F</b> = ½ · <span class="var">ρ</span> · <span class="var">v²</span> · <span class="var">A</span> · <span class="var">Cd</span>
+          </div>
+          <p class="muted" style="text-align:center;max-width:60ch;margin:.5rem auto 0;">On <b>ρ</b> és la densitat de l'aire, <b>v</b> la velocitat, <b>A</b> l'àrea frontal i <b>Cd</b> el coeficient de resistència. Com que la velocitat va al quadrat, duplicar-la quadruplica la resistència.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div>
+        <p><b style="color:var(--text)">RB19 · Laboratori Aerodinàmic</b></p>
+        <p class="disc">Projecte educatiu (TDR de batxillerat) sobre resistència aerodinàmica. No està afiliat ni patrocinat per Red Bull Racing ni la FIA. Marques i noms són propietat dels seus titulars.</p>
+      </div>
+      <nav class="footer-links" aria-label="Peu">
+        <a href="simulador.html">Simulador</a>
+        <a href="model-3d.html">Model 3D</a>
+        <a href="dades.html">Dades</a>
+        <a href="info.html">Informació</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script defer src="lib/gsap.min.js"></script>
+  <script defer src="lib/ScrollTrigger.min.js"></script>
+  <script defer src="lib/manifest.js?v=20260629"></script>
+  <script defer src="main.js?v=20260629"></script>
+</body>
+</html>
